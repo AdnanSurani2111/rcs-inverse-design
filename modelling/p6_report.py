@@ -1,7 +1,7 @@
 """Tables from final_v4.npy; loads only NumPy and pandas."""
 import numpy as np, pandas as pd
 d=np.load("final_v4.npy",allow_pickle=True).item(); P=d["P"]; B=pd.read_csv("formulations_v2.csv"); T=["bending_strength_MPa","loi_pct","afs_fn"]; Y=B[T].to_numpy(float); K=~np.isnan(Y); n=len(B); te=np.where(B.split=="Test")[0]
-NM=["Hybrid ensemble","Five networks","Property-wise","Large network","Wide network","Basic network","GB","Paper network","RF","SVR","Ridge","KNN"]; rows=[]
+NM=["Hybrid ensemble","Five networks","Property-wise","Large network","Wide network","Basic network","GB","Deeper network","RF","SVR","Ridge","KNN"]; rows=[]
 def s(p,i):
     o=[]
     for j in range(3):

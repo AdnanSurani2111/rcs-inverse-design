@@ -6,7 +6,7 @@ def proposed(a,b,j):
 G={"Ridge":(Ridge(),{"alpha":[.01,.1,1,10,100]}),"SVR":(SVR(),{"C":[1,3,10,30,100],"epsilon":[.02,.05,.1],"gamma":["scale",.02,.1]}),
  "KNN":(KNN(),{"n_neighbors":[1,2,3,5,8],"weights":["uniform","distance"]}),"RF":(RF(200,random_state=42),{"max_features":[.33,.6,1.],"min_samples_leaf":[1,3]}),
  "GB":(GB(random_state=42),{"n_estimators":[100,300],"learning_rate":[.03,.1],"max_depth":[2,3],"subsample":[.7,1.]}),
- "Paper network":(MLP((256,128,64,32),alpha=.001,learning_rate_init=.001,batch_size=32,max_iter=500,n_iter_no_change=50,random_state=42),{})}
+ "Deeper network":(MLP((256,128,64,32),alpha=.001,learning_rate_init=.001,batch_size=32,max_iter=500,n_iter_no_change=50,random_state=42),{})}
 def comp(nm,a,b,j,imp):
     u=a if imp else a[KN[a,j]]; m,g=G[nm]; p=Pipeline([("s",S()),("m",m)])
     if g: p=GridSearchCV(p,{"m__"+q:v for q,v in g.items()},cv=KFold(5,shuffle=True,random_state=0),scoring="neg_mean_squared_error")

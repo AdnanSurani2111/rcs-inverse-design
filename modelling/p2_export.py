@@ -1,4 +1,5 @@
-"""Trains every model of the web platform on the corrected data and writes backend/models_v4 (NumPy weights, tables).
+"""Network training on the corrected data (forward and inverse networks, NumPy weights), imported by the later steps.
+Run on its own it writes backend/models_v4 for the earlier property-wise design; p8_platform.py writes the models of the hybrid ensemble.
 Roles: Train = fit; Validation = early stopping of the networks, fit for the property-wise model; Calibration = intervals only; Test = scores only."""
 import sys, json, shutil, warnings; warnings.filterwarnings("ignore")
 from common import *; import torch

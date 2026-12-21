@@ -24,4 +24,4 @@ The 23 inputs are `resin_pct`, `hexa_pct_of_resin`, `organic_content_pct`, `addi
 
 ## Data for the web platform
 
-The data standardization page of the platform takes a factory file and an optional literature file as `.csv` or `.xlsx`, each in the 33-column layout of the formulation table above. The reverse design and planner pages need the trained models in `platform/backend/models_v4` and the planner results in `platform/backend/module4_results`. Both folders are written from the data by `modelling/p8_platform.py` and `modelling/p10_planner.py`.
+The data standardization page of the platform takes a factory file and an optional literature file as `.csv` or `.xlsx`, each in the 33-column layout of the formulation table above. The inverse design, validation and next-experiment pages need the trained models and the reference table in `platform/backend/models_v4` and the planner results in `platform/backend/module4_results`. Both folders are written from the data by `modelling/p8_platform.py` and `modelling/p10_planner.py`.

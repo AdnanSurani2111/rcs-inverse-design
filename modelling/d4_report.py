@@ -18,6 +18,6 @@ def bt(m):
         for q in range(10): o[:,j]+=1-(w@((y-P[f"cv{q}",m][u,j])**2))/tot
     return o/10
 b0=bt("Proposed")
-ALL=["Proposed","Ridge","SVR","KNN","RF","GB","Paper network"]
+ALL=["Proposed","Ridge","SVR","KNN","RF","GB","Deeper network"]
 for m in ALL[1:]:
     d=np.array([S_(P[f"cv{s}","Proposed"],KB)-S_(P[f"cv{s}",m],KB) for s in range(10)]); z=b0-bt(m); print(f"{m:14s}",(d>0).sum(0),(d.mean(1)>0).sum(),"mean %.4f [%.4f, %.4f]"%(d.mean(),*np.percentile(z.mean(1),[2.5,97.5])),[f"{d[:,j].mean():+.4f} [{np.percentile(z[:,j],2.5):+.4f},{np.percentile(z[:,j],97.5):+.4f}]" for j in range(3)])

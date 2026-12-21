@@ -5,7 +5,9 @@ q=np.array([[((X[i,0]/a.r-1)/.01)**2+((X[i,1]/a.h-1)/.01)**2+(100 if X[i,I["stca
 g[np.where(fac)[0]]=[f"P{i}" for i in q.argmin(1)]; print("batches per recipe",np.bincount(q.argmin(1)),"largest distance (sd)",np.sqrt(q.min(1)).max().round(1))
 s=S().fit_transform(X[LIT]); l=DBSCAN(eps=1.0,min_samples=1).fit(s).labels_; g[np.where(LIT)[0]]=[f"L{q}" for q in l]; print("literature clusters",len(set(l)))
 np.save("groups.npy",g.astype(str))
-# highest reachable R2: factory batches of one recipe still differ by simulated scatter; best possible predictor = product mean (leave-one-out free variance estimate)
+# estimate of the highest reachable R2: the simulated batches of one factory product differ only by the random scatter of
+# Section 2.2 of the paper (ingredient amounts and properties), so the product mean serves as the reference predictor
+# (leave-one-out free variance estimate)
 for j in range(3):
     u=KN[:,j]; sse=0.; dof=0
     for q in set(g[fac]):

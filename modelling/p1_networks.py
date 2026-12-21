@@ -8,7 +8,7 @@ if __name__=="__main__":
     np.save("final_v3.npy",P,allow_pickle=True); R=[]; rng=np.random.default_rng(0)
     q=lambda p,i: np.mean([1-np.nansum((p[i,j]-YB[i,j])**2)/np.nansum((YB[i,j]-np.nanmean(YB[i,j]))**2) for j in range(3)])
     I=[rng.integers(0,n,n) for _ in range(1000)]; M0=np.mean([P[f"cv{s}","Proposed"] for s in range(10)],0)
-    for m in ["Proposed"]+[z+" network" for z in SIZES]+["Paper network","GB","RF","SVR","Ridge","KNN"]:
+    for m in ["Proposed"]+[z+" network" for z in SIZES]+["Deeper network","GB","RF","SVR","Ridge","KNN"]:
         L=[P[f"cv{s}",m] for s in range(10)]; a=np.array([score(YB,p,KB) for p in L]); e=lambda h:np.mean([[h(YB[KB[:,j],j]-p[KB[:,j],j]) for j in range(3)] for p in L],0)
         r=[m,*a.mean(0),a.mean(),*a.std(0),a.mean(1).std(),*e(lambda q:np.sqrt((q**2).mean())),*e(lambda q:abs(q).mean())]
         d=[np.mean([q(P[f"cv{s}","Proposed"],i)-q(L[s],i) for s in range(0,10,3)]) for i in I] if m!="Proposed" else [0]
