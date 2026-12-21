@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  font-family: 'Times New Roman', Times, 'Liberation Serif', serif;
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+}
+html.dark body { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); }
+.mono { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; font-variant-numeric: tabular-nums; }
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+html.dark .scroll-thin::-webkit-scrollbar-thumb { background: #334155; }
+
+@layer components {
+  .btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all
+                 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-primary   { @apply btn bg-gradient-to-r from-brand-600 to-brand-700 text-white
+                           hover:from-brand-700 hover:to-brand-800 shadow-sm hover:shadow-md; }
+  .btn-secondary { @apply btn bg-white text-ink-900 border border-ink-200 hover:border-brand-300 hover:text-brand-700
+                           dark:bg-ink-800 dark:text-ink-100 dark:border-ink-700 dark:hover:border-brand-600; }
+  .btn-ghost     { @apply btn text-ink-700 hover:bg-ink-100 dark:text-ink-200 dark:hover:bg-ink-800; }
+  .btn-danger    { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+  .btn-sm        { @apply !px-3 !py-1.5 !text-xs !gap-1.5; }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-ink-200 p-5
+           dark:bg-ink-900 dark:border-ink-800;
+  }
+  .card-flat {
+    @apply rounded-xl p-4 shadow-sm;
+  }
+  .label { @apply block text-xs font-medium text-ink-700 dark:text-ink-300 mb-1 uppercase tracking-wider; }
+  .input {
+    @apply w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           dark:bg-ink-800 dark:border-ink-700 dark:text-ink-100;
+  }
+  .input-invalid {
+    @apply !border-rose-500 !ring-2 !ring-rose-200 dark:!ring-rose-900/50;
+  }
+  .chip { @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full; }
+  .chip-ok    { @apply chip bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300; }
+  .chip-warn  { @apply chip bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300; }
+  .chip-fail  { @apply chip bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300; }
+  .chip-brand { @apply chip bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300; }
+  .chip-muted { @apply chip bg-ink-100 text-ink-700 dark:bg-ink-800 dark:text-ink-300; }
+
+  .dropzone {
+    @apply border-2 border-dashed border-ink-300 rounded-xl p-10 text-center cursor-pointer
+           transition-colors hover:border-brand-400 hover:bg-brand-50/40
+           dark:border-ink-700 dark:hover:border-brand-500 dark:hover:bg-brand-900/20;
+  }
+  .dropzone-active { @apply border-brand-600 bg-brand-50 dark:bg-brand-900/30; }
+}
+
+.recharts-tooltip-wrapper { outline: none; }
+.recharts-default-tooltip {
+  @apply !rounded-lg !shadow-lg !border-ink-200 !bg-white/95 dark:!bg-ink-900/95 dark:!border-ink-700 !text-sm;
+}
+.recharts-tooltip-item-name, .recharts-tooltip-item-value { @apply !text-ink-900 dark:!text-ink-100; }
+.recharts-tooltip-label { @apply !font-semibold !text-ink-900 dark:!text-ink-100 !mb-1; }
+
+/* Larger reading text inside the page content (the side-bar tabs keep their size). */
+.content-text { font-size: 17.5px; }
+.content-text .text-xs { font-size: 0.92rem; line-height: 1.35rem; }
+.content-text .text-sm { font-size: 1rem; line-height: 1.5rem; }
+.content-text .text-\[10px\] { font-size: 13.5px; }
+.content-text .text-\[11px\] { font-size: 14px; }
+.content-text .text-\[12px\] { font-size: 15px; }
+.content-text .label { font-size: 0.86rem; }
+.content-text .recharts-text, .content-text .recharts-cartesian-axis-tick-value { font-size: 14.5px; }
+.content-text .recharts-label { font-size: 15.5px; }
+.content-text .recharts-legend-item-text { font-size: 15px; }
+.content-text svg text { font-size: 14.5px; }
+
+/* One font family everywhere, charts included. */
+svg text, .recharts-text, input, select, textarea, button { font-family: 'Times New Roman', Times, 'Liberation Serif', serif; }
+
+/* Self-adjusting two-column grid (see useAutoGrid in components/common.tsx). */
+.auto-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: stretch; }
+@media (min-width: 1280px) { .auto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.auto-grid > * { min-width: 0; }
+.content-text .compact-ticks .recharts-cartesian-axis-tick-value { font-size: 12px; }

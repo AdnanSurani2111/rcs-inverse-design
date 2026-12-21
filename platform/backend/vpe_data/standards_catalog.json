@@ -1,0 +1,177 @@
+{
+ "standards_portals": {
+  "KS": "https://www.standard.go.kr/",
+  "ISO": "https://www.iso.org/",
+  "ASTM": "https://www.astm.org/"
+ },
+ "next_required_action": "Expert confirms correct editions, test geometry, equipment, lab SOP, KS/ISO/ASTM applicability and selects approved methods.",
+ "catalog": {
+  "bending_strength_MPa": {
+   "matched_property": "bending_strength_MPa",
+   "display_name": "Bending Strength of resin-coated sand [MPa]",
+   "unit": "MPa",
+   "mapping_status": "PROVISIONAL_AFS_METHOD_CANDIDATE",
+   "ks_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "iso_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "astm_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "direct_methods": [
+    {
+     "body": "AFS",
+     "role": "primary_method_candidate",
+     "status": "PROVISIONAL_DIRECT_METHOD_CANDIDATE_EXPERT_VERIFICATION_PENDING",
+     "designation": "AFS 3306-11-S",
+     "title": "Transverse Strength, 1/4 in. x 1 in. x 4 in., Shell",
+     "source": "https://www.afsinc.org/product/mold-core-test-handbook-5th-edition",
+     "notes": "Primary method candidate for cured shell resin-coated sand (room-temperature transverse strength). Specimens by AFS 3310-19-S (dump and strike-off) or AFS 3311-19-S (blown). Publisher confirmation of the current revision pending."
+    }
+   ],
+   "supporting_standards": [],
+   "historical_references": [],
+   "reference_only": [],
+   "equipment_to_confirm": [
+    "Verified foundry-bending specimen geometry",
+    "Calibrated bending fixture/load machine"
+   ],
+   "procedure_summary": "Use AFS 3306-11-S (shell transverse strength) as the primary method candidate; prepare specimens by AFS 3310-19-S or AFS 3311-19-S. No direct KS method exists; ISO 178 and ASTM D790 are for plastics and are not used.",
+   "required_expert_inputs": [
+    "Applicable KS/ISO/ASTM foundry-sand test method, edition and scope",
+    "Specimen geometry and conditioning",
+    "Loading configuration/rate and calibration",
+    "Replicate count and approved laboratory SOP"
+   ],
+   "warnings": [
+    "A published designation is not evidence of material-specific lab applicability.",
+    "The American Foundry Society (AFS) method is a software mapping from official public sources; an expert must verify the controlled method copy before laboratory use."
+   ],
+   "approval_status": "NOT_APPROVED"
+  },
+  "loi_pct": {
+   "matched_property": "loi_pct",
+   "display_name": "Loss on Ignition (LOI) of resin-coated sand [%]",
+   "unit": "%",
+   "mapping_status": "PROVISIONAL_AFS_METHOD_CANDIDATE",
+   "ks_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "iso_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "astm_status": "DIRECT_METHOD_NOT_VERIFIED",
+   "direct_methods": [
+    {
+     "body": "AFS",
+     "role": "primary_method_candidate",
+     "status": "PROVISIONAL_DIRECT_METHOD_CANDIDATE_EXPERT_VERIFICATION_PENDING",
+     "designation": "AFS 5100-12-S",
+     "title": "Loss on Ignition (LOI)",
+     "source": "https://www.afsinc.org/e-learning/sand-testing",
+     "notes": "Primary method candidate for foundry-sand LOI: weight change of a sample fired at 982 °C (1800 °F)."
+    }
+   ],
+   "supporting_standards": [],
+   "historical_references": [],
+   "reference_only": [],
+   "equipment_to_confirm": [
+    "Appropriate laboratory furnace",
+    "Calibrated analytical balance",
+    "Crucibles and handling equipment"
+   ],
+   "procedure_summary": "Use AFS 5100-12-S (Loss on Ignition) as the primary method candidate. No direct KS or ISO method; ASTM D2974 (peat and organic soils) is not used.",
+   "required_expert_inputs": [
+    "Verified relevant standard designation and scope",
+    "Sample mass and drying requirements",
+    "Ignition temperature and hold time",
+    "Calculation basis and repeatability criteria"
+   ],
+   "warnings": [
+    "A published designation is not evidence of material-specific lab applicability.",
+    "The American Foundry Society (AFS) method is a software mapping from official public sources; an expert must verify the controlled method copy before laboratory use."
+   ],
+   "approval_status": "NOT_APPROVED"
+  },
+  "afs_fn": {
+   "matched_property": "afs_fn",
+   "display_name": "American Foundry Society Grain Fineness Number (AFS GFN) [dimensionless]",
+   "unit": "dimensionless",
+   "mapping_status": "PROVISIONAL_AFS_METHOD_CANDIDATE",
+   "ks_status": "SUPPORTING_SIEVE_SPEC_ONLY",
+   "iso_status": "SUPPORTING_SIEVE_SPEC_ONLY",
+   "astm_status": "SUPPORTING_SIEVE_SPEC_ONLY",
+   "direct_methods": [
+    {
+     "body": "AFS",
+     "role": "primary_method_candidate",
+     "status": "PROVISIONAL_DIRECT_METHOD_CANDIDATE_EXPERT_VERIFICATION_PENDING",
+     "designation": "AFS 1105-12-S + AFS 1106-12-S",
+     "title": "Sieve Analysis and Grain Fineness Number (AFS GFN)",
+     "source": "https://www.afsinc.org/e-learning/sand-testing",
+     "notes": "AFS 1105 sieve analysis of dry sand, then AFS 1106 Grain Fineness Number calculation. KS / ISO / ASTM sieve documents are supporting equipment specifications only."
+    }
+   ],
+   "supporting_standards": [
+    {
+     "body": "KS",
+     "designation": "KS A 5101-1",
+     "role": "supporting_sieve_specification_only",
+     "status": "PUBLISHED_EQUIPMENT_SPEC_NOT_FINENESS_FORMULA",
+     "title": "Test sieves — Part 1: Metal wire cloth sieves",
+     "source": "https://www.kssn.net/search/stddetail.do?itemNo=K001010149061",
+     "notes": "KS F 2502 cites KS A 5101-1 for test sieve equipment; independent applicability and latest edition must be checked."
+    },
+    {
+     "body": "ISO",
+     "designation": "ISO 3310-1:2016",
+     "role": "supporting_sieve_specification_only",
+     "status": "PUBLISHED_EQUIPMENT_SPEC_NOT_FINENESS_FORMULA",
+     "title": "Test sieves — Technical requirements and testing — Metal wire cloth",
+     "source": "https://www.iso.org/standard/62410.html",
+     "notes": "Technical requirements for sieves only; does NOT define the dataset's grain fineness calculation."
+    },
+    {
+     "body": "ASTM",
+     "designation": "ASTM E11-24",
+     "role": "supporting_sieve_specification_only",
+     "status": "PUBLISHED_EQUIPMENT_SPEC_NOT_FINENESS_FORMULA",
+     "title": "Woven Wire Test Sieve Cloth and Test Sieves",
+     "source": "https://store.astm.org/e0011-24.html",
+     "notes": "Sieve specification only; does NOT supply AFS fineness calculation."
+    }
+   ],
+   "historical_references": [],
+   "reference_only": [
+    {
+     "body": "KS",
+     "designation": "KS F 2502 (2024 confirmation)",
+     "role": "related_aggregate_method_not_selected",
+     "status": "SCOPE_MISMATCH_FOR_FOUNDRY_UNLESS_EXPERT_ACCEPTS",
+     "title": "Sieve analysis of aggregates",
+     "source": "https://www.kssn.net/search/stddetail.do?itemNo=K001010152272",
+     "notes": "Published for construction aggregates, NOT automatically a foundry-sand grain fineness method."
+    },
+    {
+     "body": "ASTM",
+     "designation": "ASTM C136/C136M-25",
+     "role": "related_aggregate_method_not_selected",
+     "status": "SCOPE_MISMATCH_FOR_FOUNDRY_UNLESS_EXPERT_ACCEPTS",
+     "title": "Sieve Analysis of Fine and Coarse Aggregates",
+     "source": "https://store.astm.org/c0136_c0136m-25.html",
+     "notes": "Applies to aggregates; not a direct AFS fineness calculation or verified foundry method."
+    }
+   ],
+   "equipment_to_confirm": [
+    "Test sieves conforming to approved KS/ISO/ASTM specification",
+    "Sieve shaker",
+    "Analytical balance"
+   ],
+   "procedure_summary": "Use AFS 1105-12-S sieve analysis followed by the AFS 1106-12-S Grain Fineness Number calculation. Check the sieves against KS A 5101-1 / ISO 3310-1 / ASTM E11 (supporting equipment specifications).",
+   "required_expert_inputs": [
+    "Suitable official method to collect foundry sand grain-size data",
+    "Sieve sizes, sample preparation and shaker settings",
+    "Confirmed equation and units for the reported afs_fn",
+    "Review whether KS/ISO/ASTM covers this result or mark the method unmapped"
+   ],
+   "warnings": [
+    "A published designation is not evidence of material-specific lab applicability.",
+    "KS/ISO/ASTM sieve specifications do not themselves calculate the dataset fineness-number target.",
+    "The American Foundry Society (AFS) method is a software mapping from official public sources; an expert must verify the controlled method copy before laboratory use."
+   ],
+   "approval_status": "NOT_APPROVED"
+  }
+ }
+}

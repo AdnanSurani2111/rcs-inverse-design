@@ -1,0 +1,34 @@
+# Data and everything produced from it stay out of the repository
+data/*
+!data/README.md
+modelling/*.csv
+modelling/*.npy
+platform/backend/models_v*/
+platform/backend/module4_results/
+platform/backend/storage/
+*.csv
+*.xlsx
+*.xls
+*.npy
+*.npz
+
+# Python
+__pycache__/
+*.py[cod]
+.venv*/
+venv/
+env/
+
+# Node and built interface
+node_modules/
+platform/frontend/dist/
+platform/frontend/.env
+platform/frontend/tsconfig.tsbuildinfo
+platform/backend/static/
+
+# Logs, editors and OS
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

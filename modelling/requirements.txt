@@ -1,0 +1,7 @@
+# Versions used for the results in the paper (Python 3.10.9)
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+scipy==1.15.3
+joblib==1.5.1
+torch==2.2.0
